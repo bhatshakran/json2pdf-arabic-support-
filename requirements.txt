@@ -1,0 +1,6 @@
+fastapi==0.128.2
+pydantic==2.13.5
+uvicorn[standard]==0.48.0
+playwright==1.57.0
+pypdfium2==5.8.0
+Pillow>=10.4,<13

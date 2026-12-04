@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Convert JSON with Arabic and mixed RTL/LTR text into polished PDF files.">
+  <meta name="theme-color" content="#6757f5">
+  <title>JSON to PDF - Arabic ready</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/app.css?v=2">
+</head>
+<body>
+  <div class="app-frame">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#input-section" aria-label="JSON to PDF home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" role="img">
+              <path d="M12 6c-3.3 0-5 1.7-5 5v2.2c0 1.9-.7 2.8-2.3 2.8 1.6 0 2.3.9 2.3 2.8V21c0 3.3 1.7 5 5 5M20 6c3.3 0 5 1.7 5 5v2.2c0 1.9.7 2.8 2.3 2.8-1.6 0-2.3.9-2.3 2.8V21c0 3.3-1.7 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>JSON to PDF</strong>
+            <span>Arabic-ready converter</span>
+          </span>
+        </a>
+
+        <div class="topbar-actions">
+          <span class="ready-badge" title="Arabic shaping and right-to-left text are supported">
+            <span class="ready-dot"></span>
+            Arabic + RTL ready
+          </span>
+          <button class="icon-button" id="libraryButton" type="button" aria-label="Open saved documents" title="Saved documents">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Zm0 0V19a2 2 0 0 1 2-2h14M8 7h8M8 11h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="icon-button" id="themeButton" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+            <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.3A8.2 8.2 0 0 1 8.7 3.5 8.7 8.7 0 1 0 20.5 15.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-shell">
+      <div class="step-track" aria-label="Conversion steps">
+        <button class="step-chip active" data-scroll-target="input-section" type="button"><span>1</span>Input</button>
+        <span class="step-line"></span>
+        <button class="step-chip" data-scroll-target="settings-section" type="button"><span>2</span>Design</button>
+        <span class="step-line"></span>
+        <button class="step-chip" data-scroll-target="preview-section" type="button"><span>3</span>Preview</button>
+      </div>
+
+      <div class="workspace-layout">
+        <div class="workspace-column">
+          <section class="panel editor-panel" id="input-section">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">Step 1</span>
+                <h1>Add your JSON</h1>
+                <p>Paste content or import a .json file. Arabic, English, and mixed text are preserved.</p>
+              </div>
+              <div class="heading-actions">
+                <button class="text-button" id="sampleButton" type="button">Load Arabic sample</button>
+                <button class="text-button" id="tableSampleButton" type="button">Load table sample</button>
+                <button class="text-button" id="clearButton" type="button">Clear</button>
+              </div>
+            </div>
+
+            <div class="editor-toolbar">
+              <div class="segmented-control compact" role="group" aria-label="JSON input method">
+                <button class="segment active" type="button" id="pasteTab">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5.5h6M7 9h6M7 12.5h4M6 3h8a2 2 0 0 1 2 2v11H4V5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  Paste JSON
+                </button>
+                <button class="segment" type="button" id="uploadButton">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V3M6.5 6.5 10 3l3.5 3.5M4 12.5V16h12v-3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Open file
+                </button>
+              </div>
+              <div class="editor-tools">
+                <button class="tool-button" id="formatButton" type="button" title="Format JSON">Format</button>
+                <button class="tool-button" id="minifyButton" type="button" title="Minify JSON">Minify</button>
+              </div>
+            </div>
+
+            <input id="fileInput" type="file" accept="application/json,.json" hidden>
+            <div class="editor-shell" id="dropZone">
+              <div class="line-numbers" id="lineNumbers" aria-hidden="true"><span id="lineNumberText">1</span></div>
+              <textarea id="jsonInput" aria-label="JSON editor" spellcheck="false" wrap="off" placeholder="Paste JSON here..."></textarea>
+              <div class="drop-overlay" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4M5 14v5h14v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <strong>Drop JSON file here</strong>
+              </div>
+            </div>
+
+            <div class="validation-row">
+              <div class="validation-message valid" id="validationMessage" role="status" aria-live="polite">
+                <span class="validation-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20"><path d="m5.2 10.3 3.1 3.1 6.5-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <span id="validationText">Valid JSON</span>
+              </div>
+              <div class="json-stats" id="jsonStats">0 keys - 0 B</div>
+            </div>
+            <div class="step-actions"><button class="primary-button step-next" id="toDesign" data-scroll-target="settings-section" type="button">Continue to design <span aria-hidden="true">→</span></button></div>
+          </section>
+
+          <section class="panel settings-panel" id="settings-section" hidden>
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">Step 2</span>
+                <h2>Design the PDF</h2>
+                <p>Choose how the JSON should be structured and rendered.</p>
+              </div>
+            </div>
+
+            <div class="settings-stack">
+              <div class="setting-block full-width">
+                <div class="setting-label-row">
+                  <label>Layout</label>
+                  <span>Six export styles</span>
+                </div>
+                <div class="layout-picker" id="layoutPicker">
+                  <button class="layout-option active" type="button" data-value="report">
+                    <span class="layout-icon report-icon"><i></i><i></i><i></i></span>
+                    <span><strong>Report</strong><small>Grouped sections</small></span>
+                  </button>
+                  <button class="layout-option" type="button" data-value="outline">
+                    <span class="layout-icon outline-icon"><i></i><i></i><i></i></span>
+                    <span><strong>Outline</strong><small>Nested hierarchy</small></span>
+                  </button>
+                  <button class="layout-option" type="button" data-value="table">
+                    <span class="layout-icon table-icon"><i></i><i></i><i></i><i></i></span>
+                    <span><strong>Table</strong><small>Excel-style rows</small></span>
+                  </button>
+                  <button class="layout-option" type="button" data-value="cards">
+                    <span class="layout-icon cards-icon"><i></i><i></i></span>
+                    <span><strong>Cards</strong><small>One item per card</small></span>
+                  </button>
+                  <button class="layout-option" type="button" data-value="source">
+                    <span class="layout-icon source-icon">{ }</span>
+                    <span><strong>Source</strong><small>Styled JSON code</small></span>
+                  </button>
+                  <button class="layout-option" type="button" data-value="ledger">
+                    <span class="layout-icon ledger-icon"><i></i><i></i><i></i></span>
+                    <span><strong>Ledger</strong><small>Path and value</small></span>
+                  </button>
+                </div>
+              </div>
+
+              <p id="tableLayoutHint" class="table-layout-hint" hidden>One entry per row, one field per column. Wide tables automatically fit the page width.</p>
+              <div class="settings-grid">
+                <div class="setting-block">
+                  <div class="setting-label-row"><label for="pageSize">Page size</label></div>
+                  <div class="segmented-control" id="pageSize" role="group" aria-label="Page size">
+                    <button class="segment active" type="button" data-value="A4">A4</button>
+                    <button class="segment" type="button" data-value="Letter">Letter</button>
+                    <button class="segment" type="button" data-value="A5">A5</button>
+                    <button class="segment" type="button" data-value="Legal">Legal</button>
+                    <button class="segment" type="button" data-value="A3">A3</button>
+                  </div>
+                </div>
+
+                <div class="setting-block">
+                  <div class="setting-label-row"><label for="orientation">Orientation</label></div>
+                  <div class="segmented-control" id="orientation" role="group" aria-label="Page orientation">
+                    <button class="segment active" type="button" data-value="portrait">Portrait</button>
+                    <button class="segment" type="button" data-value="landscape">Landscape</button>
+                  </div>
+                </div>
+
+              </div>
+              <details class="details-block" id="appearanceDetails">
+                <summary>Appearance &amp; text direction</summary>
+                <div class="settings-grid appearance-grid">
+                <div class="setting-block">
+                  <div class="setting-label-row"><label for="direction">Text direction</label><span>Arabic-aware</span></div>
+                  <div class="segmented-control" id="direction" role="group" aria-label="Text direction">
+                    <button class="segment active" type="button" data-value="auto">Auto</button>
+                    <button class="segment" type="button" data-value="rtl">RTL</button>
+                    <button class="segment" type="button" data-value="ltr">LTR</button>
+                  </div>
+                </div>
+
+                <div class="setting-block">
+                  <div class="setting-label-row"><label>Accent color</label><span id="accentHex">#6757f5</span></div>
+                  <div class="color-options" id="colorOptions">
+                    <button class="color-swatch active" type="button" data-value="#6757f5" style="--swatch:#6757f5" aria-label="Purple"></button>
+                    <button class="color-swatch" type="button" data-value="#2775e6" style="--swatch:#2775e6" aria-label="Blue"></button>
+                    <button class="color-swatch" type="button" data-value="#12856f" style="--swatch:#12856f" aria-label="Green"></button>
+                    <button class="color-swatch" type="button" data-value="#c44b68" style="--swatch:#c44b68" aria-label="Rose"></button>
+                    <button class="color-swatch" type="button" data-value="#26283a" style="--swatch:#26283a" aria-label="Ink"></button>
+                    <label class="custom-color" title="Custom color">
+                      <input type="color" id="customColor" value="#6757f5" aria-label="Custom accent color">
+                      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="setting-block slider-block">
+                  <div class="setting-label-row"><label for="fontSize">Font size</label><span><b id="fontSizeValue">11</b> pt</span></div>
+                  <input id="fontSize" type="range" min="8" max="18" step="1" value="11">
+                  <div class="range-labels"><span>Compact</span><span>Large</span></div>
+                </div>
+
+                <div class="setting-block slider-block">
+                  <div class="setting-label-row"><label for="marginSize">Page margin</label><span><b id="marginValue">16</b> mm</span></div>
+                  <input id="marginSize" type="range" min="8" max="32" step="1" value="16">
+                  <div class="range-labels"><span>Narrow</span><span>Wide</span></div>
+                </div>
+                </div>
+              <div class="toggle-grid appearance-toggles">
+                <label class="toggle-row">
+                  <span><strong>Page numbers</strong><small>Show current and total pages</small></span>
+                  <input id="pageNumbers" type="checkbox" checked><i></i>
+                </label>
+                <label class="toggle-row">
+                  <span><strong>Generated timestamp</strong><small>Add export date under the title</small></span>
+                  <input id="timestampToggle" type="checkbox" checked><i></i>
+                </label>
+                <label class="toggle-row">
+                  <span><strong>Zebra rows</strong><small>Improve table readability</small></span>
+                  <input id="zebraRows" type="checkbox" checked><i></i>
+                </label>
+              </div>
+              </details>
+              <details class="details-block" id="documentDetails">
+                <summary>Document details</summary>
+                <div class="details-grid">
+                  <label class="field-label">Title<input id="documentTitle" type="text" maxlength="160" value="Arabic JSON Report"></label>
+                  <label class="field-label">Subtitle<input id="documentSubtitle" type="text" maxlength="240" placeholder="Optional subtitle"></label>
+                  <label class="field-label">Header<input id="headerText" type="text" maxlength="140" placeholder="Uses the title when empty"></label>
+                  <label class="field-label">Footer<input id="footerText" type="text" maxlength="180" placeholder="Optional footer text"></label>
+                  <label class="field-label">Watermark<input id="watermarkText" type="text" maxlength="80" placeholder="Optional watermark"></label>
+                  <label class="field-label">File name<input id="fileName" type="text" maxlength="160" value="arabic-json-report.pdf"></label>
+                </div>
+              </details>
+
+
+            </div>
+            <div class="step-actions"><button class="secondary-button" data-scroll-target="input-section" type="button">Back</button><button class="primary-button step-next" id="toPreview" data-scroll-target="preview-section" type="button">Continue to preview <span aria-hidden="true">→</span></button></div>
+          </section>
+
+          <section class="panel preview-panel" id="preview-section" hidden>
+            <div class="panel-heading preview-heading">
+              <div>
+                <span class="eyebrow">Step 3</span>
+                <h2>Preview</h2>
+                <p>Instant document view. Switch to PDF pages to see the exact export.</p>
+              </div>
+              <button class="secondary-button" id="previewButton" type="button">Generate PDF preview</button>
+              <button class="primary-button mobile-export" id="mobileExportButton" type="button"><span class="button-content">Export as PDF</span><span class="button-spinner" aria-hidden="true"></span></button>
+            </div>
+
+            <div class="preview-controls">
+              <div class="segmented-control compact" role="group" aria-label="Preview mode">
+                <button class="segment active" id="quickPreviewTab" type="button">Quick view</button>
+                <button class="segment" id="exactPreviewTab" type="button">PDF pages</button>
+              </div>
+              <span class="preview-status" id="previewStatus" role="status">Preparing preview</span>
+            </div>
+            <div class="preview-stage" id="previewStage">
+              <div class="preview-placeholder" id="previewPlaceholder">
+                <div class="preview-copy"><strong>Ready to preview</strong><span>Add valid JSON to get started.</span></div>
+              </div>
+              <iframe id="quickPreview" title="Quick document preview" sandbox="" hidden></iframe>
+              <div id="exactPreview" class="exact-preview" hidden>
+                <img id="pdfPageImage" alt="Generated PDF page" hidden>
+              </div>
+            </div>
+            <div class="page-navigation" id="pageNavigation" hidden>
+              <button class="tool-button" id="prevPage" type="button">Previous</button>
+              <span id="pageNumber" aria-live="polite">Page 1 of 1</span>
+              <button class="tool-button" id="nextPage" type="button">Next</button>
+              <button class="tool-button" id="zoomPage" type="button" aria-pressed="false">Zoom in</button>
+            </div>
+            <div class="step-actions"><button class="secondary-button" data-scroll-target="settings-section" type="button">Back to design</button></div>
+          </section>
+        </div>
+
+        <aside class="export-sidebar" aria-label="Export summary" hidden>
+          <div class="summary-card">
+            <div class="summary-topline">
+              <span>Document status</span>
+              <span class="status-pill valid" id="sidebarStatus"><i></i>Ready</span>
+            </div>
+            <div class="summary-document">
+              <div class="summary-file-icon">
+                <span>PDF</span>
+              </div>
+              <div>
+                <strong id="summaryFileName">arabic-json-report.pdf</strong>
+                <span id="summaryMeta">A4 - Portrait - Report</span>
+              </div>
+            </div>
+            <dl class="summary-list">
+              <div><dt>Direction</dt><dd id="summaryDirection">Auto</dd></div>
+              <div><dt>Font</dt><dd id="summaryFont">11 pt</dd></div>
+              <div><dt>Margin</dt><dd id="summaryMargin">16 mm</dd></div>
+              <div><dt>JSON size</dt><dd id="summarySize">0 B</dd></div>
+            </dl>
+            <button class="primary-button" id="exportButton" type="button">
+              <span class="button-content">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9M6.5 8.8 10 12.3l3.5-3.5M4 14.5V17h12v-2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Export as PDF
+              </span>
+              <span class="button-spinner" aria-hidden="true"></span>
+            </button>
+            <button class="save-button" id="saveButton" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h10l2 2v12H4V3Zm3 0v5h6V3M7 17v-5h6v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              Save to library
+            </button>
+            <p class="privacy-note">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.7 16 5v4.2c0 3.8-2.4 6.4-6 8.1-3.6-1.7-6-4.3-6-8.1V5l6-2.3Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m7.4 10 1.7 1.7 3.5-3.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Files are processed by your own server. Preview PDFs are kept temporarily in this browser.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="active" type="button" data-scroll-target="input-section">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h10M7 10h10M7 15h6M5 3h14v18H5V3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Input</span>
+      </button>
+      <button type="button" data-scroll-target="settings-section">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M7 14v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>Design</span>
+      </button>
+      <button type="button" data-scroll-target="preview-section">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12s3.2-5 9-5 9 5 9 5-3.2 5-9 5-9-5-9-5Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+        <span>Preview</span>
+      </button>
+      <button type="button" id="mobileLibraryButton">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Zm0 0V19a2 2 0 0 1 2-2h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Library</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="libraryModal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="libraryTitle">
+      <div class="modal-header">
+        <div><span class="eyebrow">Local library</span><h2 id="libraryTitle">Saved documents</h2></div>
+        <button class="icon-button" id="closeLibraryButton" type="button" aria-label="Close saved documents">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="library-list" id="libraryList"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-icon"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script src="/assets/app.js?v=2" defer></script>
+</body>
+</html>
